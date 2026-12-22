@@ -24,9 +24,9 @@ const LEAD_DEFAULT = 50;
 function validateLeadCount(raw: string): string {
   if (raw === "") return "";
   const n = Number(raw);
-  if (!Number.isInteger(n) || raw.includes(".")) return "Must be a whole number";
-  if (n < LEAD_MIN) return `Minimum is ${LEAD_MIN}`;
-  if (n > LEAD_MAX) return `Maximum is ${LEAD_MAX}`;
+  if (!Number.isInteger(n) || raw.includes(".")) return "Whole number";
+  if (n < LEAD_MIN) return `Min ${LEAD_MIN}`;
+  if (n > LEAD_MAX) return `Max ${LEAD_MAX}`;
   return "";
 }
 
@@ -45,7 +45,6 @@ export default function NewJobForm({ onJobCreated }: Props) {
   const columnsValid = !columnChoice.enabled || validateColumnChoice(columnChoice, columnKeys) === "";
   const canSubmit = !loading && query.trim().length >= 2 && leadError === "" && leadCount !== "" && columnsValid;
 
-  // How many leads earlier jobs extracted (refreshed after each job is queued)
   useEffect(() => {
     getSeenLeadCount().then(setSeenCount).catch(() => setSeenCount(null));
   }, [lastJob]);
@@ -80,7 +79,7 @@ export default function NewJobForm({ onJobCreated }: Props) {
       });
       setLastJob(job);
       onJobCreated(job);
-      setQuery("");   // keep the lead count: the user likely wants the same next time
+      setQuery("");
     } catch (e2: unknown) {
       setError(e2 instanceof Error ? e2.message : "Something went wrong");
     } finally {
@@ -89,116 +88,106 @@ export default function NewJobForm({ onJobCreated }: Props) {
   }
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-      <div className="px-4 py-3 bg-slate-50 border-b border-slate-100">
-        <p className="text-sm font-semibold text-slate-800">Search anything</p>
-        <p className="text-[11px] text-slate-500 mt-0.5">
-          Type what you want to find on Google Maps. Get names, phones, addresses, websites and ratings.
-        </p>
-      </div>
+    <form onSubmit={handleSubmit} className="panel panel--glow relative overflow-hidden p-6 md:p-8">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-lime/10 blur-3xl" aria-hidden="true" />
 
-      <form onSubmit={handleSubmit} className="p-4 space-y-3">
-        <div>
-          <label htmlFor="query" className="block text-xs font-medium text-slate-600 mb-1">
-            What are you looking for? <span className="text-red-400">*</span>
-          </label>
-          <input
-            id="query"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder='e.g. "cafes in Mumbai"'
-            maxLength={200}
-            required
-            autoComplete="off"
-            className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition"
-          />
-          <div className="flex flex-wrap gap-1.5 mt-2">
-            {EXAMPLES.map(ex => (
-              <button key={ex} type="button" onClick={() => setQuery(ex)}
-                className="text-[11px] text-slate-500 bg-slate-50 hover:bg-orange-50 hover:text-orange-700 border border-slate-200 hover:border-orange-200 rounded-full px-2.5 py-1 transition-colors">
-                {ex}
-              </button>
-            ))}
+      <div className="relative">
+        <label htmlFor="query" className="label !text-lime">What are you looking for?</label>
+
+        <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-stretch">
+          <div className="relative flex-1">
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-lime" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <input
+              id="query"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder='e.g. "cafes in Mumbai"'
+              maxLength={200}
+              required
+              autoComplete="off"
+              className="field !h-[60px] !rounded-2xl !pl-12 !text-lg"
+            />
           </div>
+
+          <div className="relative md:w-36">
+            <input
+              id="lead-count"
+              type="text"
+              inputMode="numeric"
+              value={leadCount}
+              onChange={e => handleLeadCountChange(e.target.value)}
+              aria-label="How many leads"
+              placeholder="50"
+              className={`field !h-[60px] !rounded-2xl text-center font-mono !text-lg ${leadError ? "!border-bad" : ""}`}
+            />
+            <span className="pointer-events-none absolute right-3 top-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/40">leads</span>
+          </div>
+
+          <button type="submit" disabled={!canSubmit} className="btn-lime !h-[60px] !rounded-2xl !px-8 !text-base">
+            {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#04120a]/30 border-t-[#04120a]" />}
+            {loading ? "Starting…" : "Find leads"}
+            {!loading && <span aria-hidden="true">→</span>}
+          </button>
         </div>
 
-        <div>
-          <label htmlFor="lead-count" className="block text-xs font-medium text-slate-600 mb-1">
-            How many leads? <span className="text-red-400">*</span>
-          </label>
-          <input
-            id="lead-count"
-            type="text"
-            inputMode="numeric"
-            value={leadCount}
-            onChange={e => handleLeadCountChange(e.target.value)}
-            placeholder="e.g. 50"
-            className={`w-full border rounded-lg px-3 py-2 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition ${
-              leadError ? "border-red-400 focus:ring-red-300" : "border-slate-300 focus:ring-orange-400"
-            }`}
-          />
-          {leadError
-            ? <p className="mt-1 text-xs text-red-500">{leadError}</p>
-            : <p className="mt-1 text-xs text-slate-400">Up to {LEAD_MAX}. Fewer are returned if the search has fewer results.</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="label mr-1">Try</span>
+          {EXAMPLES.map(ex => (
+            <button key={ex} type="button" className="chip" onClick={() => setQuery(ex)}>{ex}</button>
+          ))}
         </div>
+        {leadError && <p className="mt-2 font-mono text-xs text-bad">Leads: {leadError} (1–{LEAD_MAX})</p>}
 
-        <div className="flex items-start gap-2 -mt-1">
-          <input
-            id="skip-seen"
-            type="checkbox"
-            checked={skipSeen}
-            onChange={e => setSkipSeen(e.target.checked)}
-            className="mt-0.5 rounded border-slate-300 text-orange-500 focus:ring-orange-400"
-          />
-          <label htmlFor="skip-seen" className="text-xs text-slate-600 leading-snug select-none cursor-pointer">
-            Skip leads I&apos;ve already extracted
-            <span className="block text-[11px] text-slate-400">
-              Matched by Google Maps listing and phone number
-              {seenCount !== null && seenCount > 0 && (
-                <>
-                  {" · "}{seenCount} remembered{" · "}
-                  <button type="button" onClick={handleClearHistory} className="text-orange-600 hover:underline">
-                    Clear history
-                  </button>
-                </>
-              )}
-            </span>
-          </label>
+        <div className="mt-6 grid gap-4 border-t border-white/10 pt-5 md:grid-cols-[1fr_1.2fr]">
+          <div className="flex items-start gap-3">
+            <input
+              id="skip-seen"
+              type="checkbox"
+              checked={skipSeen}
+              onChange={e => setSkipSeen(e.target.checked)}
+              className="mt-1 h-4 w-4 cursor-pointer rounded border-white/30 bg-transparent text-lime focus:ring-lime"
+            />
+            <label htmlFor="skip-seen" className="cursor-pointer select-none text-sm text-ink/80">
+              Skip leads I&apos;ve already extracted
+              <span className="mt-0.5 block text-xs text-ink/45">
+                Matched by Google Maps listing and phone number
+                {seenCount !== null && seenCount > 0 && (
+                  <>
+                    {" · "}<span className="font-mono">{seenCount}</span> remembered{" · "}
+                    <button type="button" onClick={handleClearHistory} className="font-semibold text-lime hover:underline">
+                      Clear history
+                    </button>
+                  </>
+                )}
+              </span>
+            </label>
+          </div>
+
+          <ColumnPicker value={columnChoice} onChange={setColumnChoice} onColumnsLoaded={setColumnKeys} />
         </div>
-
-        <ColumnPicker value={columnChoice} onChange={setColumnChoice} onColumnsLoaded={setColumnKeys} />
 
         {error && (
-          <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-lg px-3 py-2.5">
-            <span className="text-red-500 mt-0.5 shrink-0">✕</span>
-            <p className="text-sm text-red-700">{error}</p>
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-bad/40 bg-bad/10 px-4 py-3">
+            <span className="mt-0.5 shrink-0 text-bad">✕</span>
+            <p className="text-sm text-bad">{error}</p>
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={!canSubmit}
-          className={`w-full font-semibold py-2.5 rounded-lg text-sm transition-all text-white flex items-center justify-center gap-2 shadow-sm ${
-            canSubmit ? "bg-orange-500 hover:bg-orange-600 active:bg-orange-700" : "bg-slate-400 cursor-not-allowed"
-          }`}
-        >
-          {loading && <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />}
-          {loading ? "Starting…" : "Find leads"}
-        </button>
-
         {lastJob && !error && (
-          <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2.5">
-            <div className="flex items-center gap-2">
-              <span className="text-emerald-600">✓</span>
-              <span className="text-sm text-emerald-800 font-medium">Search started</span>
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-lime/30 bg-lime/10 px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <span className="text-lime">✓</span>
+              <span className="text-sm font-semibold text-lime">Search started</span>
             </div>
-            <Link href={`/jobs/${lastJob.id}`}
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">
+            <Link href={`/jobs/${lastJob.id}`} className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-lime underline underline-offset-4">
               Watch →
             </Link>
           </div>
         )}
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }

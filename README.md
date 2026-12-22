@@ -8,7 +8,7 @@ Type `cafes in Mumbai`, `tourist spots in Goa` or `plumbers in Berlin`. Leadtraw
 
 ![Leadtrawl demo](docs/demo.gif)
 
-*A real run. The full 80-second video is in [`landing/public/demo.mp4`](landing/public/demo.mp4).*
+*A real run. The full 90-second video is in [`landing/public/demo.mp4`](landing/public/demo.mp4).*
 
 </div>
 

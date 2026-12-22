@@ -9,8 +9,8 @@ interface Props {
 
 function Row({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-2 text-xs text-slate-600 leading-snug">
-      <span className="shrink-0 w-4 text-center text-slate-400" aria-hidden>{icon}</span>
+    <div className="flex items-start gap-2.5 text-[13px] leading-snug text-ink/70">
+      <span className="w-4 shrink-0 text-center text-ink/35" aria-hidden>{icon}</span>
       <span className="min-w-0 break-words">{children}</span>
     </div>
   );
@@ -25,36 +25,36 @@ export default function LeadCard({ lead, index }: Props) {
   const maps = (lead.maps_url ?? "").trim();
 
   return (
-    <article className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-2.5">
-      <header className="flex items-start justify-between gap-2">
+    <article className="group panel flex flex-col gap-3 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-lime/40 hover:shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_40px_rgba(182,255,59,0.12)]">
+      <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] text-slate-400 tabular-nums">#{index}</p>
-          <h3 className="text-sm font-semibold text-slate-900 leading-snug break-words">{lead.name || "Unnamed place"}</h3>
+          <p className="font-mono text-[11px] tabular-nums text-ink/35">#{String(index).padStart(2, "0")}</p>
+          <h3 className="break-words font-display text-lg font-bold leading-snug tracking-tight">{lead.name || "Unnamed place"}</h3>
         </div>
         {hasRating && (
-          <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100 rounded-full px-2 py-0.5">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-lime/30 bg-lime/10 px-2.5 py-1 font-mono text-xs font-semibold text-lime">
             ★ {rating.toFixed(1)}
-            {lead.reviews && <span className="font-normal text-amber-600/80">({lead.reviews})</span>}
+            {lead.reviews && <span className="font-normal text-lime/60">({lead.reviews})</span>}
           </span>
         )}
       </header>
 
       {lead.category && (
-        <span className="self-start text-[11px] font-medium bg-orange-50 text-orange-700 border border-orange-100 rounded-full px-2 py-0.5">
+        <span className="self-start rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink/65">
           {lead.category}
         </span>
       )}
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {phone && (
-          <Row icon="📞">
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="text-slate-800 font-medium hover:underline">{phone}</a>
+          <Row icon="☎">
+            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="font-mono font-semibold text-ink hover:text-lime">{phone}</a>
           </Row>
         )}
-        {lead.address && <Row icon="📍">{lead.address}</Row>}
+        {lead.address && <Row icon="⌖">{lead.address}</Row>}
         {website && (
-          <Row icon="🌐">
-            <a href={website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline break-all">
+          <Row icon="↗">
+            <a href={website} target="_blank" rel="noopener noreferrer" className="break-all text-cyan hover:underline">
               {website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
             </a>
           </Row>
@@ -63,7 +63,7 @@ export default function LeadCard({ lead, index }: Props) {
 
       {maps && (
         <a href={maps} target="_blank" rel="noopener noreferrer"
-           className="mt-auto pt-1 text-xs font-medium text-orange-600 hover:text-orange-700 hover:underline">
+           className="mt-auto pt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-lime/80 transition-colors hover:text-lime">
           Open in Google Maps →
         </a>
       )}

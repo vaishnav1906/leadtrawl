@@ -14,51 +14,42 @@ const STAGE_LABEL: Record<ProgressStage, string> = {
 };
 
 /**
- * Status bar for an active job. The message and percentage come
- * from the backend (derived from the pipeline log), so it reflects how many leads
- * were actually found, not how many were requested.
+ * Live status for an active job. The message and percentage come from the backend
+ * (derived from the pipeline log), so it reflects how many leads were actually found,
+ * not how many were requested.
  */
-export default function JobStatusBar({ progress, requested }: { progress: JobProgress; requested: number }) {
+export default function JobStatusBar({ progress, requested, large = false }: { progress: JobProgress; requested: number; large?: boolean }) {
   const { stage, message, percent, found } = progress;
   const activeIdx = STAGE_STEPS.indexOf(stage);
   const fewerThanRequested = found !== null && found < requested;
 
   return (
-    <div className="mt-2.5" role="status" aria-live="polite">
-      <div className="flex items-center justify-between gap-3 text-xs mb-1.5">
-        <span className="flex items-center gap-2 text-slate-700 font-medium min-w-0">
-          <span className="relative flex w-2 h-2 shrink-0">
-            <span className="absolute inline-flex w-full h-full rounded-full bg-blue-400 opacity-75 animate-ping" />
-            <span className="relative inline-flex w-2 h-2 rounded-full bg-blue-500" />
-          </span>
+    <div className={large ? "" : "mt-3"} role="status" aria-live="polite">
+      <div className="mb-2 flex items-end justify-between gap-3">
+        <span className={`flex min-w-0 items-center gap-2.5 font-medium text-ink ${large ? "font-display text-2xl md:text-3xl" : "text-sm"}`}>
+          <span className="live-dot h-2 w-2 shrink-0 rounded-full bg-lime shadow-[0_0_10px_2px_rgba(182,255,59,0.7)]" />
           <span className="truncate">{message}…</span>
         </span>
-        <span className="font-semibold text-slate-500 tabular-nums">{percent}%</span>
+        <span className={`font-mono font-semibold tabular-nums text-lime ${large ? "text-3xl" : "text-sm"}`}>{percent}%</span>
       </div>
 
-      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+      <div className={`w-full overflow-hidden rounded-full bg-white/10 ${large ? "h-3" : "h-1.5"}`}>
         <div
-          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-sky-400 transition-all duration-700 ease-out animate-pulse"
+          className="h-full rounded-full bg-gradient-to-r from-lime to-teal shadow-[0_0_14px_rgba(182,255,59,0.6)] transition-all duration-700 ease-out"
           style={{ width: `${Math.max(3, Math.min(100, percent))}%` }}
         />
       </div>
 
-      <div className="flex items-center justify-between mt-1.5 text-[10px] text-slate-400">
-        <div className="flex items-center gap-1.5">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.12em]">
           {STAGE_STEPS.map((s, i) => (
-            <span
-              key={s}
-              className={
-                i < activeIdx ? "text-emerald-600" :
-                i === activeIdx ? "text-blue-600 font-semibold" : ""
-              }
-            >
-              {i < activeIdx ? "✓ " : ""}{STAGE_LABEL[s]}{i < STAGE_STEPS.length - 1 ? " ·" : ""}
+            <span key={s} className={i < activeIdx ? "text-lime" : i === activeIdx ? "font-semibold text-ink" : "text-ink/35"}>
+              {i < activeIdx ? "✓ " : ""}{STAGE_LABEL[s]}
             </span>
           ))}
         </div>
         {fewerThanRequested && (
-          <span className="text-amber-600 font-medium">
+          <span className="rounded-full border border-warn/35 bg-warn/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-warn">
             Only {found} available (you asked for {requested})
           </span>
         )}

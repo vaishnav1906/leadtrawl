@@ -9,32 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "Menlo", "Consolas", "monospace"],
+        sans: ['"Inter Variable"', "system-ui", "sans-serif"],
+        display: ['"Space Grotesk"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "Menlo", "Consolas", "monospace"],
       },
       colors: {
-        brand: {
-          50:  "#eff6ff",
-          100: "#dbeafe",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8",
-        },
+        canvas: "#050d0f",
+        surface: "#0a1a1d",
+        surface2: "#0e2428",
+        ink: "#eef7f2",
+        lime: { DEFAULT: "#b6ff3b", dim: "#8fd12a" },
+        teal: { DEFAULT: "#2dd4bf" },
+        cyan: { DEFAULT: "#67e8f9" },
+        bad: "#ff5d73",
+        warn: "#fbbf24",
       },
       animation: {
-        "pulse-dot": "pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "fade-in":   "fadeIn 0.2s ease-out",
-        "slide-up":  "slideUp 0.25s ease-out",
+        "fade-in": "fadeIn 0.25s ease-out",
+        "slide-up": "slideUp 0.3s ease-out",
       },
       keyframes: {
-        fadeIn: {
-          "0%":   { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%":   { opacity: "0", transform: "translateY(6px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
+        fadeIn: { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+        slideUp: { "0%": { opacity: "0", transform: "translateY(8px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
       },
     },
   },

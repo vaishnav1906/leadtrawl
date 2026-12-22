@@ -2,23 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Custom log-terminal scrollbar ──────────────────── */
+@layer base {
+  html { background: #050d0f; color: #eef7f2; color-scheme: dark; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 78% -8%, rgba(45, 212, 191, 0.14), transparent 70%),
+      radial-gradient(700px 420px at 4% 8%, rgba(182, 255, 59, 0.07), transparent 70%),
+      linear-gradient(rgba(182, 255, 59, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(182, 255, 59, 0.035) 1px, transparent 1px),
+      #050d0f;
+    background-size: auto, auto, 56px 56px, 56px 56px, auto;
+    background-attachment: fixed;
+  }
+  ::selection { background: #b6ff3b; color: #04120a; }
+  input::placeholder { color: rgba(238, 247, 242, 0.32); }
+  input[type="checkbox"], input[type="radio"] { accent-color: #b6ff3b; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { background-color: rgba(5, 13, 15, 0.62); color: #eef7f2; color-scheme: dark; }
+}
+
+@layer components {
+  .label { @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/55; }
+  .panel {
+    border: 1px solid rgba(238, 247, 242, 0.1);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(14, 36, 40, 0.74), rgba(10, 26, 29, 0.74));
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .panel--glow { border-color: rgba(182, 255, 59, 0.32); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 70px rgba(182, 255, 59, 0.08); }
+  .field {
+    width: 100%; border-radius: 14px; padding: 0.7rem 0.9rem; font-size: 0.9rem; color: #eef7f2;
+    background: rgba(5, 13, 15, 0.62); border: 1px solid rgba(238, 247, 242, 0.14);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:focus { outline: none; border-color: #b6ff3b; box-shadow: 0 0 0 3px rgba(182, 255, 59, 0.16); }
+  .field:disabled { opacity: 0.4; }
+  .btn-lime {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 14px; padding: 0.7rem 1.4rem;
+    font-weight: 700; font-size: 0.9rem; color: #04120a; background: linear-gradient(100deg, #eaff8a, #b6ff3b 45%, #2dd4bf);
+    box-shadow: 0 8px 30px rgba(182, 255, 59, 0.25); transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  }
+  .btn-lime:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(182, 255, 59, 0.45); }
+  .btn-lime:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 12px; padding: 0.5rem 0.9rem;
+    font-size: 0.8rem; font-weight: 600; color: rgba(238, 247, 242, 0.8); background: rgba(238, 247, 242, 0.05);
+    border: 1px solid rgba(238, 247, 242, 0.14); transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { color: #b6ff3b; border-color: rgba(182, 255, 59, 0.5); background: rgba(182, 255, 59, 0.07); }
+  .btn-danger { color: #ff8a9a; border-color: rgba(255, 93, 115, 0.4); background: rgba(255, 93, 115, 0.08); }
+  .btn-danger:hover { color: #ffb3bd; border-color: #ff5d73; background: rgba(255, 93, 115, 0.16); }
+  .chip {
+    border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.72rem; font-weight: 600; color: rgba(238, 247, 242, 0.7);
+    background: rgba(238, 247, 242, 0.05); border: 1px solid rgba(238, 247, 242, 0.12); transition: all 0.2s;
+  }
+  .chip:hover { color: #b6ff3b; border-color: rgba(182, 255, 59, 0.5); }
+  .chip[aria-pressed="true"] { color: #04120a; background: #b6ff3b; border-color: #b6ff3b; }
+}
+
+/* ── Radar ─────────────────────────────────────────── */
+.radar2 { position: relative; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(182, 255, 59, 0.45); background: radial-gradient(circle closest-side, rgba(182, 255, 59, 0.09), transparent); }
+.radar2__rings { position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle closest-side at 50% 50%, transparent 0 calc(25% - 1px), rgba(182, 255, 59, 0.2) calc(25% - 1px) 25%); }
+.radar2__cross { position: absolute; inset: 0; background: linear-gradient(rgba(182, 255, 59, 0.2), rgba(182, 255, 59, 0.2)) 50% 0 / 1px 100% no-repeat, linear-gradient(rgba(182, 255, 59, 0.2), rgba(182, 255, 59, 0.2)) 0 50% / 100% 1px no-repeat; }
+.radar2__sweep {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(182, 255, 59, 0) 0deg 285deg, rgba(182, 255, 59, 0.12) 340deg, rgba(182, 255, 59, 0.55) 360deg);
+  -webkit-mask: radial-gradient(circle closest-side, #000 98%, transparent 100%); mask: radial-gradient(circle closest-side, #000 98%, transparent 100%);
+  animation: spin 4.5s linear infinite;
+}
+.radar2--idle .radar2__sweep { animation-duration: 12s; opacity: 0.45; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.radar2__pin { position: absolute; width: 0; height: 0; animation: pinin 0.55s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.radar2__pin i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #b6ff3b; box-shadow: 0 0 12px 2px rgba(182, 255, 59, 0.7); }
+.radar2__pin b { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b6ff3b; animation: ping 2.6s ease-out infinite; }
+@keyframes pinin { from { transform: scale(0); opacity: 0; } }
+@keyframes ping { from { scale: 0.3; opacity: 0.9; } to { scale: 2.2; opacity: 0; } }
+
+/* ── Misc ──────────────────────────────────────────── */
 .log-terminal::-webkit-scrollbar        { width: 5px; }
 .log-terminal::-webkit-scrollbar-track  { background: transparent; }
-.log-terminal::-webkit-scrollbar-thumb  { background: #374151; border-radius: 4px; }
-.log-terminal::-webkit-scrollbar-thumb:hover { background: #4b5563; }
-
-/* ── File input accent color ─────────────────────────── */
-input[type="file"]::file-selector-button {
-  cursor: pointer;
-}
-
-/* ── Smooth job card entry ───────────────────────────── */
-.job-card-enter {
-  animation: slideUp 0.25s ease-out;
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+.log-terminal::-webkit-scrollbar-thumb  { background: #1e4a50; border-radius: 4px; }
+.log-terminal::-webkit-scrollbar-thumb:hover { background: #2a6a72; }
+input[type="file"]::file-selector-button { cursor: pointer; }
+.job-card-enter { animation: slideUp 0.3s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blink { 50% { opacity: 0.2; } }
+.live-dot { animation: blink 1.2s ease-in-out infinite; }

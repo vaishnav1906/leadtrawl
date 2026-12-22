@@ -53,19 +53,19 @@ export default function LogViewer({ lines, isLive, maxHeight = "480px" }: Props)
   }
 
   return (
-    <div className="relative rounded-xl border border-slate-700 shadow-lg overflow-hidden">
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
       {/* Terminal toolbar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-surface2 border-b border-white/10">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-red-500/70" />
           <span className="w-3 h-3 rounded-full bg-amber-500/70" />
           <span className="w-3 h-3 rounded-full bg-emerald-500/70" />
-          <span className="ml-3 text-xs text-slate-400 font-medium">Pipeline Log</span>
+          <span className="ml-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">Pipeline Log</span>
         </div>
         <div className="flex items-center gap-3">
           {isLive && (
-            <span className="flex items-center gap-1.5 text-xs text-blue-400 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+            <span className="flex items-center gap-1.5 font-mono text-[11px] text-lime font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime live-dot" />
               Live
             </span>
           )}
@@ -84,7 +84,7 @@ export default function LogViewer({ lines, isLive, maxHeight = "480px" }: Props)
         <div
           ref={containerRef}
           onScroll={handleScroll}
-          className="log-terminal overflow-y-auto bg-[#0d1117] font-mono text-xs leading-relaxed p-4 select-text"
+          className="log-terminal overflow-y-auto bg-[#030909] font-mono text-xs leading-relaxed p-4 select-text"
           style={{ maxHeight }}
         >
           {lines.length === 0 ? (

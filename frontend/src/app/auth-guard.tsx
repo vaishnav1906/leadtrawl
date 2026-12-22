@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { clearAccessKey, getAuthStatus, setAccessKey } from "@/lib/api";
+import Radar from "@/components/Radar";
 
 type State = "checking" | "open" | "locked" | "offline";
 
@@ -45,26 +46,27 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   if (state === "open") return <>{children}</>;
 
   if (state === "checking") {
-    return <div className="py-24 text-center text-sm text-slate-400">Loading…</div>;
+    return <div className="py-32 text-center font-mono text-xs uppercase tracking-[0.2em] text-ink/40">Locating server…</div>;
   }
 
   if (state === "offline") {
     return (
-      <div className="max-w-md mx-auto py-24 text-center">
-        <p className="text-sm font-semibold text-slate-700 mb-1">Can&apos;t reach the Leadtrawl server</p>
-        <p className="text-xs text-slate-500 mb-4">Start the backend, then try again.</p>
-        <button onClick={() => { setState("checking"); check(); }}
-          className="text-sm bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold">
-          Retry
-        </button>
+      <div className="panel mx-auto mt-16 max-w-md p-8 text-center">
+        <div className="mx-auto mb-5 w-28"><Radar active={false} /></div>
+        <p className="font-display text-xl font-bold">Can&apos;t reach the Leadtrawl server</p>
+        <p className="mb-5 mt-1 text-sm text-ink/50">Start the backend, then try again.</p>
+        <button onClick={() => { setState("checking"); check(); }} className="btn-lime">Retry</button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="max-w-sm mx-auto mt-20 bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-3">
-      <h1 className="text-base font-bold text-slate-900">Enter your access key</h1>
-      <p className="text-xs text-slate-500">This server is protected. Ask its owner for the key.</p>
+    <form onSubmit={submit} className="panel panel--glow mx-auto mt-16 max-w-sm space-y-4 p-8">
+      <div className="mx-auto w-24"><Radar active /></div>
+      <div className="text-center">
+        <h1 className="font-display text-2xl font-bold">Enter your access key</h1>
+        <p className="mt-1 text-sm text-ink/50">This server is protected. Ask its owner for the key.</p>
+      </div>
       <input
         type="password"
         value={key}
@@ -73,11 +75,10 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         autoComplete="current-password"
         placeholder="Access key"
         aria-label="Access key"
-        className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+        className="field text-center font-mono"
       />
-      {error && <p className="text-xs text-red-600">{error}</p>}
-      <button type="submit" disabled={busy || !key.trim()}
-        className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-slate-300 text-white text-sm font-semibold py-2.5 rounded-lg">
+      {error && <p className="text-center text-xs text-bad">{error}</p>}
+      <button type="submit" disabled={busy || !key.trim()} className="btn-lime w-full">
         {busy ? "Checking…" : "Unlock"}
       </button>
     </form>

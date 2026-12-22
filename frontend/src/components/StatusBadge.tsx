@@ -1,18 +1,18 @@
 import type { JobStatus } from "@/lib/api";
 
-const STATUS: Record<JobStatus, { label: string; classes: string; dot: string; pulse?: boolean }> = {
-  pending:   { label: "Queued",    classes: "bg-amber-50 text-amber-700 border-amber-200",      dot: "bg-amber-400" },
-  running:   { label: "Running",   classes: "bg-blue-50 text-blue-700 border-blue-200",          dot: "bg-blue-500",  pulse: true },
-  completed: { label: "Completed", classes: "bg-emerald-50 text-emerald-700 border-emerald-200", dot: "bg-emerald-500" },
-  failed:    { label: "Failed",    classes: "bg-red-50 text-red-700 border-red-200",             dot: "bg-red-500" },
+const STATUS: Record<JobStatus, { label: string; cls: string; dot: string; pulse?: boolean }> = {
+  pending:   { label: "Queued",    cls: "border-warn/35 bg-warn/10 text-warn",        dot: "bg-warn" },
+  running:   { label: "Running",   cls: "border-cyan/35 bg-cyan/10 text-cyan",        dot: "bg-cyan", pulse: true },
+  completed: { label: "Completed", cls: "border-lime/35 bg-lime/10 text-lime",        dot: "bg-lime" },
+  failed:    { label: "Failed",    cls: "border-bad/40 bg-bad/10 text-bad",           dot: "bg-bad" },
 };
 
 export function StatusBadge({ status }: { status: JobStatus }) {
-  const cfg = STATUS[status];
+  const c = STATUS[status];
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${cfg.classes}`}>
-      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${cfg.dot} ${cfg.pulse ? "animate-pulse" : ""}`} />
-      {cfg.label}
+    <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${c.cls}`}>
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${c.dot} ${c.pulse ? "live-dot" : ""}`} />
+      {c.label}
     </span>
   );
 }

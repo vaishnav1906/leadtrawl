@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 
 const CHAPTERS = [
   { t: 0, label: "Type it" },
-  { t: 18, label: "Watch it hunt" },
-  { t: 28, label: "Your leads" },
-  { t: 34, label: "Filter & sort" },
-  { t: 40, label: "Download" },
-  { t: 46, label: "Search anything" },
-  { t: 75, label: "Your file" },
+  { t: 20, label: "Watch it hunt" },
+  { t: 31, label: "Your leads" },
+  { t: 36, label: "Filter & sort" },
+  { t: 44, label: "Download" },
+  { t: 50, label: "Search anything" },
+  { t: 81, label: "Your file" },
 ];
 
 export default function DemoVideo() {

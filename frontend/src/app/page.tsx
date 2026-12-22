@@ -1,158 +1,117 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { checkHealth, listJobs, type Job } from "@/lib/api";
+import { getSeenLeadCount, listJobs, type Job } from "@/lib/api";
 import NewJobForm from "@/components/NewJobForm";
 import JobCard from "@/components/JobCard";
+import Radar from "@/components/Radar";
 import { usePolling } from "@/hooks/usePolling";
-
-// ── Skeleton loader ──────────────────────────────────────────
 
 function JobSkeleton() {
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-4 animate-pulse">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="h-5 w-28 bg-slate-200 rounded-full" />
-        <div className="h-5 w-20 bg-slate-100 rounded-full" />
-      </div>
-      <div className="h-4 w-52 bg-slate-200 rounded mb-2" />
-      <div className="h-3 w-32 bg-slate-100 rounded" />
+    <div className="panel animate-pulse p-5">
+      <div className="mb-4 h-5 w-28 rounded-full bg-white/10" />
+      <div className="mb-2 h-7 w-64 rounded bg-white/10" />
+      <div className="h-3 w-40 rounded bg-white/5" />
     </div>
   );
 }
 
-// ── Empty state ──────────────────────────────────────────────
-
 function EmptyState() {
   return (
-    <div className="text-center py-16 px-6">
-      <div className="text-4xl mb-3">🛰️</div>
-      <h3 className="text-sm font-semibold text-slate-700 mb-1">No jobs yet</h3>
-      <p className="text-xs text-slate-400 max-w-xs mx-auto">
-        Type anything on the left, like “cafes in Mumbai” or “tourist spots in Goa”, then click Find leads.
+    <div className="panel px-6 py-14 text-center">
+      <div className="mx-auto mb-5 w-24 opacity-90"><Radar active={false} /></div>
+      <h3 className="font-display text-xl font-bold">No searches yet</h3>
+      <p className="mx-auto mt-1.5 max-w-xs text-sm text-ink/50">
+        Type anything above, like “cafes in Mumbai” or “tourist spots in Goa”, then press Find leads.
       </p>
     </div>
   );
 }
 
-// ── Main page ────────────────────────────────────────────────
-
 export default function Dashboard() {
   const [jobs,    setJobs]    = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
-  const [healthy, setHealthy] = useState<boolean | null>(null);
-
-  // ── Data fetching ────────────────────────────────────────
+  const [seen,    setSeen]    = useState<number | null>(null);
 
   const fetchJobs = useCallback(async () => {
     try {
-      const data = await listJobs(50);
-      setJobs(data);
+      setJobs(await listJobs(50));
     } catch {
-      // silently ignore — backend may not be up yet
+      // backend may not be up yet
     } finally {
       setLoading(false);
     }
   }, []);
 
-  const checkBackend = useCallback(async () => {
-    setHealthy(await checkHealth());
-  }, []);
+  useEffect(() => { fetchJobs(); }, [fetchJobs]);
+  useEffect(() => { getSeenLeadCount().then(setSeen).catch(() => setSeen(null)); }, [jobs.length]);
 
-  useEffect(() => {
-    checkBackend();
-    fetchJobs();
-  }, [checkBackend, fetchJobs]);
-
-  // Poll every 2 s while any job is active (keeps the status bar feeling live)
+  // Poll every 2 s while any job is active (keeps the status feeling live)
   const hasActive = jobs.some(j => j.status === "pending" || j.status === "running");
   usePolling(fetchJobs, 2000, hasActive);
-
-  // Check backend health every 5 s
-  usePolling(checkBackend, 5_000, true);
 
   function handleJobCreated(job: Job) {
     setJobs(prev => [job, ...prev]);
   }
 
-  // ── Stats summary ────────────────────────────────────────
-
-  const running  = jobs.filter(j => j.status === "running").length;
-  const complete = jobs.filter(j => j.status === "completed").length;
-  const failed   = jobs.filter(j => j.status === "failed").length;
+  const running    = jobs.filter(j => j.status === "running");
+  const totalLeads = jobs.reduce((n, j) => n + (j.lead_count || 0), 0);
+  const radarCount = running.length ? (running[0].progress?.collected ?? running[0].processed_rows ?? 0) : totalLeads;
 
   return (
     <div>
-      {/* ── Page header ─────────────────────────────────── */}
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Find leads</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Search anything on Google Maps and export contact-ready leads
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          {/* Backend health indicator */}
-          {healthy !== null && (
-            <span className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-full border ${
-              healthy
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-red-50 text-red-700 border-red-200"
-            }`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${healthy ? "bg-emerald-500" : "bg-red-500"}`} />
-              {healthy ? "Backend online" : "Backend offline"}
-            </span>
-          )}
-          {/* Job count badges */}
-          {jobs.length > 0 && (
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500">
-              {running > 0  && <span className="bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded-full font-medium">{running} running</span>}
-              {complete > 0 && <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-full font-medium">{complete} done</span>}
-              {failed > 0   && <span className="bg-red-50 text-red-700 border border-red-100 px-2 py-0.5 rounded-full font-medium">{failed} failed</span>}
-            </div>
-          )}
-        </div>
-      </div>
+      {/* Hero */}
+      <section className="pb-8 pt-2">
+        <p className="label !text-lime">Search anything · get the contacts</p>
+        <h1 className="mt-3 font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-7xl">
+          What are we <span className="text-lime">trawling</span> for?
+        </h1>
+        <p className="mt-4 max-w-xl text-base text-ink/60">
+          Type anything you would search on Google Maps. Get names, phones, addresses and websites, ready to export.
+        </p>
+      </section>
 
-      {/* ── Two-column layout ────────────────────────────── */}
-      <div className="flex gap-6 items-start">
+      <NewJobForm onJobCreated={handleJobCreated} />
 
-        {/* Left — sticky form */}
-        <div className="w-[400px] xl:w-[440px] shrink-0 sticky top-[88px]">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-slate-700">New search</h2>
-          </div>
-          <NewJobForm onJobCreated={handleJobCreated} />
-        </div>
-
-        {/* Right — scrollable job list */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-slate-700">Recent Jobs</h2>
-            <button
-              onClick={fetchJobs}
-              className="text-xs text-slate-500 hover:text-slate-700 transition-colors flex items-center gap-1"
-            >
-              ↻ Refresh
-            </button>
+      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_320px]">
+        {/* Jobs */}
+        <section>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="label !text-ink/80">Recent Jobs</h2>
+            <button onClick={fetchJobs} className="btn-ghost !px-3 !py-1.5 !text-xs">↻ Refresh</button>
           </div>
 
           {loading ? (
-            <div className="space-y-3">
-              {[1, 2, 3].map(i => <JobSkeleton key={i} />)}
-            </div>
+            <div className="space-y-4">{[1, 2, 3].map(i => <JobSkeleton key={i} />)}</div>
           ) : jobs.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-xl">
-              <EmptyState />
-            </div>
+            <EmptyState />
           ) : (
-            <div className="space-y-3">
-              {jobs.map(job => (
-                <JobCard key={job.id} job={job} onCancel={fetchJobs} />
-              ))}
+            <div className="space-y-4">
+              {jobs.map(job => <JobCard key={job.id} job={job} onCancel={fetchJobs} />)}
             </div>
           )}
-        </div>
+        </section>
+
+        {/* Overview */}
+        <aside className="panel sticky top-24 p-6">
+          <div className="mx-auto mb-5 w-48">
+            <Radar count={radarCount} active={running.length > 0} />
+          </div>
+          <p className="label mb-4 text-center">{running.length ? "Scanning now" : "Standing by"}</p>
+          <dl className="grid grid-cols-3 gap-3 text-center">
+            {[
+              { k: "Searches", v: jobs.length },
+              { k: "Leads", v: totalLeads },
+              { k: "Remembered", v: seen ?? 0 },
+            ].map(s => (
+              <div key={s.k} className="rounded-xl border border-white/10 bg-white/[0.03] px-2 py-3">
+                <dd className="font-mono text-2xl font-semibold tabular-nums text-lime">{s.v.toLocaleString()}</dd>
+                <dt className="label mt-1.5 !text-[9px]">{s.k}</dt>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </div>
   );
