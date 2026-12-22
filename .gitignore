@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and local settings
+.env
+.env.local
+frontend/.env.local
+
+# Runtime data (job output, history, logs)
+output/
+backend/data/
+*.log
+
+# Node
+node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+landing/dist/
+landing/node_modules/

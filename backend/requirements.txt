@@ -1,0 +1,10 @@
+# FastAPI stack
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+
+# Async SQLite job store
+aiosqlite>=0.20.0
+
+# Env config
+python-dotenv>=1.2.0

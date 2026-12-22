@@ -1,0 +1,5 @@
+{
+  "pythonVersion": "3.12",
+  "extraPaths": ["app", "app/models", "app/utils", "app/retrieval", "app/pipeline", "app/exporters"],
+  "exclude": [".venv", "__pycache__", "output", "backend/data", "frontend", "landing"]
+}

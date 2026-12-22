@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom log-terminal scrollbar ──────────────────── */
+.log-terminal::-webkit-scrollbar        { width: 5px; }
+.log-terminal::-webkit-scrollbar-track  { background: transparent; }
+.log-terminal::-webkit-scrollbar-thumb  { background: #374151; border-radius: 4px; }
+.log-terminal::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* ── File input accent color ─────────────────────────── */
+input[type="file"]::file-selector-button {
+  cursor: pointer;
+}
+
+/* ── Smooth job card entry ───────────────────────────── */
+.job-card-enter {
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
