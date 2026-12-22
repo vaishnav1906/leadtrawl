@@ -160,7 +160,7 @@ img, video, svg { display: block; max-width: 100%; }
 .hero__mark { width: clamp(56px, 6vw, 86px); color: var(--lime); margin-bottom: 14px; filter: drop-shadow(0 0 18px rgba(182, 255, 59, 0.55)); animation: float 5.5s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-9px) rotate(-2deg); } }
 .hero__title .eyebrow { padding: 9px 16px; border-radius: 999px; background: rgba(5, 13, 15, 0.6); backdrop-filter: blur(8px); border: 1px solid var(--line); }
-.hero__title h1 { display: flex; margin: 0.14em 0 0.08em; font: 700 clamp(58px, 13.2vw, 230px)/0.86 var(--font-display); letter-spacing: -0.03em; }
+.hero__title h1 { display: flex; margin: 0.14em 0 0.08em; font: 700 clamp(58px, 13.2vw, 230px)/0.86 var(--font-display); letter-spacing: 0.005em; }
 .hero__title h1 span {
   display: inline-block; color: var(--ink); text-shadow: 0 0 70px rgba(182, 255, 59, 0.22);
   animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both; animation-delay: calc(var(--i) * 70ms + 200ms);

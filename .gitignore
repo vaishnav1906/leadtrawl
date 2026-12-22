@@ -21,3 +21,4 @@ frontend/.next/
 frontend/tsconfig.tsbuildinfo
 landing/dist/
 landing/node_modules/
+.vercel
