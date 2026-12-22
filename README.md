@@ -1,14 +1,14 @@
 <div align="center">
 
-# Pinhawk
+# Leadtrawl
 
 **Search anything on Google Maps. Get contact-ready leads.**
 
-Type `cafes in Mumbai`, `tourist spots in Goa` or `plumbers in Berlin`. Pinhawk collects the name, phone, address, website, rating and coordinates of every place and exports them as CSV and Excel.
+Type `cafes in Mumbai`, `tourist spots in Goa` or `plumbers in Berlin`. Leadtrawl collects the name, phone, address, website, rating and coordinates of every place and exports them as CSV and Excel.
 
-![Pinhawk demo](docs/demo.gif)
+![Leadtrawl demo](docs/demo.gif)
 
-*A real run. The full 2-minute video is in [`landing/public/demo.mp4`](landing/public/demo.mp4).*
+*A real run. The full 80-second video is in [`landing/public/demo.mp4`](landing/public/demo.mp4).*
 
 </div>
 
@@ -32,15 +32,15 @@ Type `cafes in Mumbai`, `tourist spots in Goa` or `plumbers in Berlin`. Pinhawk 
 | ![Results](docs/img/03-results.png) **3 · Your leads** | ![Filter and sort](docs/img/04-filter-sort.png) **4 · Filter and sort** |
 | ![Any search](docs/img/05-any-search.png) **Any search works**: here, *tourist spots in Goa* | ![Export](docs/img/06-export.png) **5 · Your export** (the real file from the demo run) |
 
-In the demo run, 10 cafes took 111 seconds at the default, deliberately polite pace (about 11 s per lead).
+In the demo run, 10 cafes took 73 seconds at the default, deliberately polite pace (about 7 s per lead).
 
 ## Quick start
 
 You need **Python 3.12+** (developed and tested on 3.14) and **Node 20+**.
 
 ```bash
-git clone https://github.com/vaishnav1906/pinhawk.git
-cd pinhawk
+git clone https://github.com/vaishnav1906/leadtrawl.git
+cd leadtrawl
 
 # 1 · backend
 python -m venv .venv
@@ -66,7 +66,7 @@ Open <http://localhost:3002>, type a search, press **Find leads**.
 ### Docker
 
 ```bash
-cp .env.example .env        # set PINHAWK_ACCESS_KEY first
+cp .env.example .env        # set LEADTRAWL_ACCESS_KEY first
 docker compose up --build   # → http://localhost:3002
 ```
 
@@ -78,13 +78,13 @@ Copy `.env.example` to `.env` (the backend reads it).
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PINHAWK_ACCESS_KEY` | *(empty = open)* | When set, every API request needs this key. The web app asks for it once and remembers it. **Set it before exposing the server.** |
+| `LEADTRAWL_ACCESS_KEY` | *(empty = open)* | When set, every API request needs this key. The web app asks for it once and remembers it. **Set it before exposing the server.** |
 | `ALLOWED_ORIGINS` | local dev origins | Origins allowed to call the API directly. Required when `ENVIRONMENT` is not `development`. |
-| `PINHAWK_LOCALE` / `PINHAWK_TIMEZONE` | `en-US` / `Asia/Kolkata` | Browser locale and timezone presented to Google Maps. |
+| `LEADTRAWL_LOCALE` / `LEADTRAWL_TIMEZONE` | `en-US` / `Asia/Kolkata` | Browser locale and timezone presented to Google Maps. |
 | `MAX_CONCURRENT_JOBS` | `1` | Searches that may run at once (each launches its own browser). |
 | `OUTPUT_RETENTION_DAYS` | `7` | How long finished jobs are kept. |
 
-Frontend (optional, see `frontend/.env.example`): `PINHAWK_BACKEND_URL` (where `/api` is proxied, default `http://localhost:8000`).
+Frontend (optional, see `frontend/.env.example`): `LEADTRAWL_BACKEND_URL` (where `/api` is proxied, default `http://localhost:8000`).
 
 ## How it works
 
@@ -160,4 +160,4 @@ tests/                   pytest suite
 
 ## Responsible use
 
-Pinhawk reads publicly visible Google Maps listings. You are responsible for following Google's terms of service, your local privacy and anti-spam laws (for example GDPR, CAN-SPAM, TCPA, India's DPDP Act), and for how you use the data you collect. Don't use it to spam people.
+Leadtrawl reads publicly visible Google Maps listings. You are responsible for following Google's terms of service, your local privacy and anti-spam laws (for example GDPR, CAN-SPAM, TCPA, India's DPDP Act), and for how you use the data you collect. Don't use it to spam people.

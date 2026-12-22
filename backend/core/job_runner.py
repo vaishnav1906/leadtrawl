@@ -2,7 +2,7 @@
 Job runner: wraps the existing pipeline CLI as a managed subprocess.
 
 Each job runs `python main.py "<query>"` from the project root with
-PINHAWK_OUTPUT_DIR and PINHAWK_HEADLESS injected as env vars.
+LEADTRAWL_OUTPUT_DIR and LEADTRAWL_HEADLESS injected as env vars.
 
 Concurrency is capped at MAX_CONCURRENT_JOBS (default 1) because Playwright is
 heavyweight. Additional jobs queue up as 'pending' and are picked up in order.
@@ -82,14 +82,14 @@ async def run_job(
 
         env = {
             **os.environ,
-            "PINHAWK_OUTPUT_DIR": str(output_dir),
-            "PINHAWK_HEADLESS": "true",
-            "PINHAWK_MAX_LEADS": str(max_leads),
-            "PINHAWK_JOB_ID": job_id,
+            "LEADTRAWL_OUTPUT_DIR": str(output_dir),
+            "LEADTRAWL_HEADLESS": "true",
+            "LEADTRAWL_MAX_LEADS": str(max_leads),
+            "LEADTRAWL_JOB_ID": job_id,
             # The pipeline records every lead it collects here; "skip" decides whether it also
             # reads the history back to avoid repeats.
-            "PINHAWK_SEEN_DB": str(SEEN_DB),
-            "PINHAWK_SKIP_SEEN": "1" if skip_seen else "0",
+            "LEADTRAWL_SEEN_DB": str(SEEN_DB),
+            "LEADTRAWL_SKIP_SEEN": "1" if skip_seen else "0",
             "PYTHONDONTWRITEBYTECODE": "1",
             # Force line-buffered stdout so log lines stream immediately instead of
             # accumulating in Python's 8 KB write buffer.
@@ -100,13 +100,13 @@ async def run_job(
             "PYTHONIOENCODING": "utf-8",
         }
         if export_columns:
-            env["PINHAWK_EXPORT_COLUMNS"] = json.dumps(export_columns)
+            env["LEADTRAWL_EXPORT_COLUMNS"] = json.dumps(export_columns)
         else:
-            env.pop("PINHAWK_EXPORT_COLUMNS", None)
+            env.pop("LEADTRAWL_EXPORT_COLUMNS", None)
         if export_renames:
-            env["PINHAWK_EXPORT_RENAMES"] = json.dumps(export_renames)
+            env["LEADTRAWL_EXPORT_RENAMES"] = json.dumps(export_renames)
         else:
-            env.pop("PINHAWK_EXPORT_RENAMES", None)
+            env.pop("LEADTRAWL_EXPORT_RENAMES", None)
 
         try:
             proc = await asyncio.create_subprocess_exec(

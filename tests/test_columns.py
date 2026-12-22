@@ -111,14 +111,14 @@ from app.exporters.rapid_columns import apply_env_selection
 
 
 def test_apply_env_selection_is_a_noop_without_a_choice(monkeypatch):
-    monkeypatch.delenv("PINHAWK_EXPORT_COLUMNS", raising=False)
-    monkeypatch.delenv("PINHAWK_EXPORT_RENAMES", raising=False)
+    monkeypatch.delenv("LEADTRAWL_EXPORT_COLUMNS", raising=False)
+    monkeypatch.delenv("LEADTRAWL_EXPORT_RENAMES", raising=False)
     assert apply_env_selection(["a", "b"]) == (["a", "b"], {})
 
 
 def test_apply_env_selection_filters_and_renames(monkeypatch):
-    monkeypatch.setenv("PINHAWK_EXPORT_COLUMNS", _json.dumps(["name", "phone", "Full, Name"]))
-    monkeypatch.setenv("PINHAWK_EXPORT_RENAMES", _json.dumps({"phone": "Mobile", "gone": "x"}))
+    monkeypatch.setenv("LEADTRAWL_EXPORT_COLUMNS", _json.dumps(["name", "phone", "Full, Name"]))
+    monkeypatch.setenv("LEADTRAWL_EXPORT_RENAMES", _json.dumps({"phone": "Mobile", "gone": "x"}))
     kept, renames = apply_env_selection(["name", "phone", "address", "Full, Name"])
     assert kept == ["name", "phone", "Full, Name"]          # df order preserved, address dropped
     assert renames == {"phone": "Mobile"}                      # rename for an absent column ignored
@@ -126,7 +126,7 @@ def test_apply_env_selection_filters_and_renames(monkeypatch):
 
 def test_file_with_none_of_the_chosen_columns_is_left_alone(monkeypatch):
     # e.g. the Rejected file has fewer columns than the Verified one
-    monkeypatch.setenv("PINHAWK_EXPORT_COLUMNS", _json.dumps(["maps_phone"]))
+    monkeypatch.setenv("LEADTRAWL_EXPORT_COLUMNS", _json.dumps(["maps_phone"]))
     assert apply_env_selection(["match_status", "rejection_reason"])[0] == ["match_status", "rejection_reason"]
 
 

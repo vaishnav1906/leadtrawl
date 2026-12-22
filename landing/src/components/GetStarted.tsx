@@ -2,7 +2,7 @@ import { useState } from "react";
 import { REPO } from "./Nav";
 
 const STEPS = [
-  { title: "1 · Get it", code: `git clone ${REPO}.git\ncd pinhawk` },
+  { title: "1 · Get it", code: `git clone ${REPO}.git\ncd leadtrawl` },
   { title: "2 · Start the backend", code: `python -m venv .venv\n.venv/bin/pip install -r requirements.txt\n.venv/bin/playwright install chromium\n.venv/bin/uvicorn backend.main:app --port 8000` },
   { title: "3 · Start the app", code: `cd frontend\nnpm install\nnpm run dev      # → http://localhost:3002` },
 ];

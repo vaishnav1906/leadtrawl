@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import HawkMark from "./HawkMark";
+import Mark from "./Mark";
 
-export const REPO = "https://github.com/vaishnav1906/pinhawk";
+export const REPO = "https://github.com/vaishnav1906/leadtrawl";
 
 export default function Nav() {
   const [solid, setSolid] = useState(false);
@@ -13,8 +13,8 @@ export default function Nav() {
   }, []);
   return (
     <header className="nav" data-solid={solid ? "1" : "0"}>
-      <a className="nav__brand" href="#top" aria-label="Pinhawk, back to top">
-        <HawkMark /> Pinhawk
+      <a className="nav__brand" href="#top" aria-label="Leadtrawl, back to top">
+        <Mark /> Leadtrawl
       </a>
       <nav className="nav__links" aria-label="Sections">
         <a href="#demo">Demo</a>

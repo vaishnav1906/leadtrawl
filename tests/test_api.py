@@ -14,7 +14,7 @@ def client(tmp_path, monkeypatch):
     from backend.api import jobs as jobs_api
     from backend import main
 
-    monkeypatch.delenv("PINHAWK_ACCESS_KEY", raising=False)
+    monkeypatch.delenv("LEADTRAWL_ACCESS_KEY", raising=False)
     monkeypatch.setattr(job_manager, "DB_PATH", tmp_path / "jobs.db")
     monkeypatch.setattr(storage, "BASE_DIR", tmp_path)
     monkeypatch.setattr(storage, "OUTPUTS_DIR", tmp_path / "outputs")
@@ -130,7 +130,7 @@ def test_open_when_no_key_configured(client):
 
 
 def test_key_required_when_configured(client, monkeypatch):
-    monkeypatch.setenv("PINHAWK_ACCESS_KEY", "s3cret-passphrase")
+    monkeypatch.setenv("LEADTRAWL_ACCESS_KEY", "s3cret-passphrase")
     assert client.get("/api/jobs").status_code == 401
     assert client.get("/api/jobs", headers={"X-Access-Key": "wrong"}).status_code == 401
     assert client.get("/api/jobs", headers={"X-Access-Key": "s3cret-passphrase"}).status_code == 200
@@ -140,7 +140,7 @@ def test_key_required_when_configured(client, monkeypatch):
 
 
 def test_health_and_auth_probe_stay_open(client, monkeypatch):
-    monkeypatch.setenv("PINHAWK_ACCESS_KEY", "s3cret-passphrase")
+    monkeypatch.setenv("LEADTRAWL_ACCESS_KEY", "s3cret-passphrase")
     assert client.get("/api/health").status_code == 200
     probe = client.get("/api/auth/status").json()
     assert probe == {"required": True, "valid": False}
@@ -149,7 +149,7 @@ def test_health_and_auth_probe_stay_open(client, monkeypatch):
 
 
 def test_preflight_requests_are_not_blocked(client, monkeypatch):
-    monkeypatch.setenv("PINHAWK_ACCESS_KEY", "s3cret-passphrase")
+    monkeypatch.setenv("LEADTRAWL_ACCESS_KEY", "s3cret-passphrase")
     r = client.options(
         "/api/jobs",
         headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "GET",

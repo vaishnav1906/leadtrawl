@@ -113,11 +113,11 @@ class MapsScraper:
         self._max_leads = max_leads if max_leads is not None else MAX_LISTINGS
         self._rapid_mode = rapid_mode
         # "Skip leads I've already extracted": keys remembered from earlier jobs (see seen_leads.py).
-        # Off (empty set) unless PINHAWK_SKIP_SEEN=1 and a history file is configured.
+        # Off (empty set) unless LEADTRAWL_SKIP_SEEN=1 and a history file is configured.
         import os
         from seen_leads import load_keys
-        _db = os.getenv("PINHAWK_SEEN_DB", "")
-        self._skip_seen = bool(_db) and os.getenv("PINHAWK_SKIP_SEEN") == "1"
+        _db = os.getenv("LEADTRAWL_SEEN_DB", "")
+        self._skip_seen = bool(_db) and os.getenv("LEADTRAWL_SKIP_SEEN") == "1"
         self._seen: set[str] = load_keys(_db) if self._skip_seen else set()
         self._skipped = 0
 

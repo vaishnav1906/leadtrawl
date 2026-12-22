@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Pinhawk — find anything, get the contacts",
+  title: "Leadtrawl — find anything, get the contacts",
   description: "Search anything on Google Maps and export contact-ready leads",
 };
 
@@ -23,9 +23,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500 text-white text-xs font-bold">
-                P
+                L
               </div>
-              <span className="font-semibold text-slate-900 text-sm">Pinhawk</span>
+              <span className="font-semibold text-slate-900 text-sm">Leadtrawl</span>
               <span className="hidden sm:block text-slate-300 text-xs">|</span>
               <span className="hidden sm:block text-slate-500 text-xs">Search anything, get the contacts</span>
             </div>

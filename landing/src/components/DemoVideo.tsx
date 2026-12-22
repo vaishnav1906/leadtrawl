@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 
 const CHAPTERS = [
   { t: 0, label: "Type it" },
-  { t: 19, label: "Watch it hunt" },
-  { t: 36, label: "Your leads" },
-  { t: 41, label: "Filter & sort" },
-  { t: 79, label: "Download" },
-  { t: 85, label: "Search anything" },
-  { t: 121, label: "Your file" },
+  { t: 18, label: "Watch it hunt" },
+  { t: 28, label: "Your leads" },
+  { t: 34, label: "Filter & sort" },
+  { t: 40, label: "Download" },
+  { t: 46, label: "Search anything" },
+  { t: 75, label: "Your file" },
 ];
 
 export default function DemoVideo() {
@@ -38,7 +38,7 @@ export default function DemoVideo() {
         <h2 className="h2">See it work, start to finish.</h2>
         <p className="lede">A real run, not a mock-up: “cafes in Mumbai”, then “tourist spots in Goa”. The two long scraping waits are sped up 8×; everything else is real time.</p>
         <div className="demo__frame">
-          <video ref={v} controls muted loop playsInline preload="metadata" poster="/poster.jpg" aria-label="Pinhawk demo video">
+          <video ref={v} controls muted loop playsInline preload="metadata" poster="/poster.jpg" aria-label="Leadtrawl demo video">
             <source src="/demo.webm" type="video/webm" />
             <source src="/demo.mp4" type="video/mp4" />
           </video>

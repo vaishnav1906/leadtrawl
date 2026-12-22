@@ -1,5 +1,5 @@
 """
-Pinhawk Backend — FastAPI application entry point.
+Leadtrawl Backend — FastAPI application entry point.
 
 Run locally:
   uvicorn backend.main:app --reload --port 8000
@@ -35,7 +35,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)-8s  %(name)s — %(message)s",
 )
-logger = logging.getLogger("pinhawk.backend")
+logger = logging.getLogger("leadtrawl.backend")
 
 
 @asynccontextmanager
@@ -46,8 +46,8 @@ async def lifespan(app: FastAPI):
     if recovered:
         logger.warning("Recovered %d stale running jobs → marked as failed", recovered)
     if not access.required():
-        logger.warning("PINHAWK_ACCESS_KEY is not set: the API is open. Set it before exposing this server.")
-    logger.info("Pinhawk backend ready")
+        logger.warning("LEADTRAWL_ACCESS_KEY is not set: the API is open. Set it before exposing this server.")
+    logger.info("Leadtrawl backend ready")
 
     yield  # server is running
 
@@ -57,7 +57,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Pinhawk",
+    title="Leadtrawl",
     description="Search anything on Google Maps and get contact-ready leads",
     version="1.0.0",
     lifespan=lifespan,
@@ -120,4 +120,4 @@ def auth_status(request: Request):
 @app.get("/health", tags=["infra"])
 @app.get("/api/health", tags=["infra"])
 def health_check():
-    return {"status": "ok", "service": "pinhawk-backend"}
+    return {"status": "ok", "service": "leadtrawl-backend"}

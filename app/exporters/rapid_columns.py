@@ -73,7 +73,7 @@ def resolve_columns(
 
 
 def parse_env_columns(raw: Optional[str]) -> Optional[list[str]]:
-    """Parse PINHAWK_EXPORT_COLUMNS (a JSON list of column names). None when unset/invalid."""
+    """Parse LEADTRAWL_EXPORT_COLUMNS (a JSON list of column names). None when unset/invalid."""
     import json
     if not raw:
         return None
@@ -142,7 +142,7 @@ def validate_renames(
 
 
 def parse_env_renames(raw: Optional[str]) -> dict[str, str]:
-    """Parse the JSON PINHAWK_EXPORT_RENAMES value; ignores anything invalid."""
+    """Parse the JSON LEADTRAWL_EXPORT_RENAMES value; ignores anything invalid."""
     import json
     if not raw:
         return {}
@@ -161,7 +161,7 @@ def parse_env_renames(raw: Optional[str]) -> dict[str, str]:
 
 def apply_env_selection(columns: Sequence[str]) -> tuple[list[str], dict[str, str]]:
     """
-    Apply the job's PINHAWK_EXPORT_COLUMNS / PINHAWK_EXPORT_RENAMES to a table's columns.
+    Apply the job's LEADTRAWL_EXPORT_COLUMNS / LEADTRAWL_EXPORT_RENAMES to a table's columns.
 
     Returns (kept_columns_in_original_order, {column: new_header}).
     Different output files carry different columns (e.g. a Rejected file has fewer than a
@@ -170,10 +170,10 @@ def apply_env_selection(columns: Sequence[str]) -> tuple[list[str], dict[str, st
     """
     import os
     cols = list(columns)
-    selected = parse_env_columns(os.getenv("PINHAWK_EXPORT_COLUMNS"))
+    selected = parse_env_columns(os.getenv("LEADTRAWL_EXPORT_COLUMNS"))
     if selected:
         wanted = set(selected)
         kept = [c for c in cols if c in wanted]
         cols = kept or cols
-    renames = {k: v for k, v in parse_env_renames(os.getenv("PINHAWK_EXPORT_RENAMES")).items() if k in cols}
+    renames = {k: v for k, v in parse_env_renames(os.getenv("LEADTRAWL_EXPORT_RENAMES")).items() if k in cols}
     return cols, renames

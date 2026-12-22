@@ -1,4 +1,4 @@
-# Pinhawk backend: FastAPI + Playwright (Chromium)
+# Leadtrawl backend: FastAPI + Playwright (Chromium)
 FROM python:3.13-slim
 
 WORKDIR /app

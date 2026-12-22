@@ -9,7 +9,7 @@ export interface ColumnPreset {
   names: Record<string, string>;
 }
 
-const KEY = "pinhawk.columnPresets.v1";
+const KEY = "leadtrawl.columnPresets.v1";
 
 type Store = Record<string, Record<string, ColumnPreset>>;   // jobMode -> presetName -> preset
 

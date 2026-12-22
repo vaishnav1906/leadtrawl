@@ -1,5 +1,5 @@
 """
-Pinhawk — entry point.
+Leadtrawl — entry point.
 
 Search anything on Google Maps and get contact-ready leads.
 
@@ -38,16 +38,16 @@ from rapid_pipeline import run_rapid_pipeline
 
 async def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="pinhawk",
-        description="Pinhawk — search anything on Google Maps, get contact-ready leads",
+        prog="leadtrawl",
+        description="Leadtrawl — search anything on Google Maps, get contact-ready leads",
     )
     parser.add_argument("query", help='What to look for, e.g. "cafes in Mumbai"')
     parser.add_argument("--max", type=int, default=None, metavar="N",
                         help="Stop after N leads (default: config MAX_LISTINGS)")
     args = parser.parse_args()
 
-    # PINHAWK_MAX_LEADS is injected by the backend runner and wins over --max.
-    env_max = os.getenv("PINHAWK_MAX_LEADS")
+    # LEADTRAWL_MAX_LEADS is injected by the backend runner and wins over --max.
+    env_max = os.getenv("LEADTRAWL_MAX_LEADS")
     max_leads = int(env_max) if env_max else args.max
 
     await run_rapid_pipeline(args.query, max_leads=max_leads)

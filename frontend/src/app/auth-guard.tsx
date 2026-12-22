@@ -7,7 +7,7 @@ type State = "checking" | "open" | "locked" | "offline";
 
 /**
  * Shows the app when the server is open or already accepted our key; otherwise asks for
- * the access key (PINHAWK_ACCESS_KEY on the server).
+ * the access key (LEADTRAWL_ACCESS_KEY on the server).
  */
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>("checking");
@@ -51,7 +51,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   if (state === "offline") {
     return (
       <div className="max-w-md mx-auto py-24 text-center">
-        <p className="text-sm font-semibold text-slate-700 mb-1">Can&apos;t reach the Pinhawk server</p>
+        <p className="text-sm font-semibold text-slate-700 mb-1">Can&apos;t reach the Leadtrawl server</p>
         <p className="text-xs text-slate-500 mb-4">Start the backend, then try again.</p>
         <button onClick={() => { setState("checking"); check(); }}
           className="text-sm bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold">

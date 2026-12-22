@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import MapField from "./MapField";
-import HawkMark from "./HawkMark";
+import Mark from "./Mark";
 import { onProgress, useScrollVar } from "../hooks/useScrollVar";
 
 const WORDS = ["cafe", "gym", "hotel", "salon", "bakery", "museum", "plumber", "bookshop", "florist", "pharmacy"];
@@ -13,7 +13,7 @@ function seeded(seed: number) {
   };
 }
 
-const TITLE = "PINHAWK".split("");
+const TITLE = "LEADTRAWL".split("");
 
 export default function Hero() {
   const ref = useScrollVar<HTMLElement>();
@@ -78,9 +78,9 @@ export default function Hero() {
         </div>
 
         <div className="hero__title">
-          <HawkMark className="hero__mark" />
+          <Mark className="hero__mark" />
           <p className="eyebrow">Search anything · get the contacts</p>
-          <h1 aria-label="Pinhawk">
+          <h1 aria-label="Leadtrawl">
             {TITLE.map((c, i) => (
               <span key={i} style={{ ["--i" as string]: i }} aria-hidden="true">{c}</span>
             ))}

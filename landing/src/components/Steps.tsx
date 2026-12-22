@@ -38,7 +38,7 @@ export default function Steps() {
             <div className="frame__bar"><i /><i /><i /><span>localhost:3002</span></div>
             <div className="frame__body">
               {STEPS.map((s, i) => (
-                <img key={s.img} className="shot" src={`/shots/${s.img}.webp`} alt={`Pinhawk screenshot: ${s.title}`} loading={i ? "lazy" : "eager"} />
+                <img key={s.img} className="shot" src={`/shots/${s.img}.webp`} alt={`Leadtrawl screenshot: ${s.title}`} loading={i ? "lazy" : "eager"} />
               ))}
             </div>
           </div>

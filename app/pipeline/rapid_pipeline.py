@@ -52,7 +52,7 @@ async def run_rapid_pipeline(
     target = max_leads if max_leads is not None else MAX_LISTINGS
 
     print(f"\n{'=' * 64}")
-    print(f"  PINHAWK -- Google Maps lead extraction")
+    print(f"  LEADTRAWL -- Google Maps lead extraction")
     print(f"  Query  : {query}")
     print(f"  Target : {target} leads")
     print(f"{'=' * 64}\n")
@@ -87,13 +87,13 @@ async def run_rapid_pipeline(
 
 def _remember(listings: list[MapsListing]) -> None:
     """Record these leads so later jobs can skip them ("already extracted" memory)."""
-    db = os.getenv("PINHAWK_SEEN_DB", "")
+    db = os.getenv("LEADTRAWL_SEEN_DB", "")
     if not db:
         return
     try:
         from seen_leads import keys_for, record
         keys = [k for l in listings for k in keys_for(l.maps_url, l.phone)]
-        record(db, keys, os.getenv("PINHAWK_JOB_ID", "cli"))
+        record(db, keys, os.getenv("LEADTRAWL_JOB_ID", "cli"))
     except Exception as e:  # never fail a finished run over bookkeeping
         print(f"  (could not update the already-extracted memory: {e})")
 

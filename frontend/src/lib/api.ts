@@ -1,5 +1,5 @@
 /**
- * Typed API client for the Pinhawk backend.
+ * Typed API client for the Leadtrawl backend.
  *
  * Requests go to the same origin by default (Next rewrites /api/* to the backend).
  * Set NEXT_PUBLIC_API_URL to talk to a backend on another origin.
@@ -67,7 +67,7 @@ export type Lead = Record<string, string>;
 
 // ── Access key ──────────────────────────────────────────────
 
-const KEY_STORAGE = "pinhawk.accessKey";
+const KEY_STORAGE = "leadtrawl.accessKey";
 
 export function getAccessKey(): string {
   try { return window.localStorage.getItem(KEY_STORAGE) ?? ""; } catch { return ""; }

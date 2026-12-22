@@ -19,9 +19,9 @@ from pathlib import Path
 
 import pandas as pd
 
-# Honour PINHAWK_OUTPUT_DIR when set by the backend subprocess runner so that
+# Honour LEADTRAWL_OUTPUT_DIR when set by the backend subprocess runner so that
 # each job writes to its own isolated directory instead of the shared ./output.
-OUTPUT_ROOT = Path(_os.getenv("PINHAWK_OUTPUT_DIR", "./output"))
+OUTPUT_ROOT = Path(_os.getenv("LEADTRAWL_OUTPUT_DIR", "./output"))
 
 _BUCKET_ROOTS: dict[str, Path] = {"RAPID_LEADS": OUTPUT_ROOT / "RAPID_LEADS"}
 
@@ -198,7 +198,7 @@ def save_rapid_exports(
     saved = save_exports(df, "RAPID_LEADS", stem)
 
     print(f"\n{'═'*64}")
-    print(f"  PINHAWK EXPORT  —  {len(listings)} leads")
+    print(f"  LEADTRAWL EXPORT  —  {len(listings)} leads")
     print(f"{'═'*64}")
     if saved.get("csv_latest"):
         print(f"  Latest CSV  → {saved['csv_latest']}")

@@ -1,16 +1,16 @@
-# Self-host Pinhawk:  docker compose up --build   (then open http://localhost:3002)
+# Self-host Leadtrawl:  docker compose up --build   (then open http://localhost:3002)
 services:
   backend:
     build: .
     environment:
       ENVIRONMENT: production
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3002}
-      PINHAWK_ACCESS_KEY: ${PINHAWK_ACCESS_KEY:-}        # set this before exposing the app!
-      PINHAWK_LOCALE: ${PINHAWK_LOCALE:-en-US}
-      PINHAWK_TIMEZONE: ${PINHAWK_TIMEZONE:-Asia/Kolkata}
+      LEADTRAWL_ACCESS_KEY: ${LEADTRAWL_ACCESS_KEY:-}        # set this before exposing the app!
+      LEADTRAWL_LOCALE: ${LEADTRAWL_LOCALE:-en-US}
+      LEADTRAWL_TIMEZONE: ${LEADTRAWL_TIMEZONE:-Asia/Kolkata}
       MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-1}
     volumes:
-      - pinhawk-data:/app/backend/data                    # jobs, results and the "already extracted" memory
+      - leadtrawl-data:/app/backend/data                    # jobs, results and the "already extracted" memory
     shm_size: "1gb"                                       # Chromium needs more than the 64 MB default
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
@@ -23,7 +23,7 @@ services:
     build:
       context: ./frontend
       args:
-        PINHAWK_BACKEND_URL: http://backend:8000
+        LEADTRAWL_BACKEND_URL: http://backend:8000
     ports:
       - "3002:3002"
     depends_on:
@@ -32,4 +32,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  pinhawk-data:
+  leadtrawl-data:

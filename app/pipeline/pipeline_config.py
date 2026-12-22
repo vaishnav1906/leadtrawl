@@ -1,7 +1,7 @@
 """
 pipeline_config.py — which stages the pipeline runs.
 
-Pinhawk is a single-stage pipeline: scrape Google Maps, export. The config object is
+Leadtrawl is a single-stage pipeline: scrape Google Maps, export. The config object is
 kept so the pipeline can grow optional stages later without changing its signature.
 """
 

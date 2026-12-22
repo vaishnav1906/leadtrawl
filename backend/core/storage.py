@@ -2,7 +2,7 @@
 File storage manager.
 
 Layout under backend/data/:
-  outputs/{job_id}/                      — pipeline output dir (routed via PINHAWK_OUTPUT_DIR)
+  outputs/{job_id}/                      — pipeline output dir (routed via LEADTRAWL_OUTPUT_DIR)
     RAPID_LEADS/latest/                  — the job's CSV + XLSX
     job.log                              — subprocess stdout
     results_<short_id>.zip               — generated on download request

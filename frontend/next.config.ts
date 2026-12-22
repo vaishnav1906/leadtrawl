@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const BACKEND = process.env.PINHAWK_BACKEND_URL ?? "http://localhost:8000";
+const BACKEND = process.env.LEADTRAWL_BACKEND_URL ?? "http://localhost:8000";
 
 const nextConfig: NextConfig = {
   async rewrites() {

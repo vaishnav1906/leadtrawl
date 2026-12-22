@@ -40,7 +40,7 @@ export default function Output() {
 
         <div className="stats">
           <div><strong><CountUp to={10} /></strong><span>leads</span></div>
-          <div><strong><CountUp to={111} suffix="s" /></strong><span>to collect them</span></div>
+          <div><strong><CountUp to={73} suffix="s" /></strong><span>to collect them</span></div>
           <div><strong><CountUp to={8} /></strong><span>columns, your choice</span></div>
           <div><strong>2</strong><span>files: CSV + Excel</span></div>
         </div>

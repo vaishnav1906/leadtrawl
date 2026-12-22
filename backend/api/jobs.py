@@ -158,7 +158,7 @@ async def download_results(job_id: str):
     return FileResponse(
         path=str(zip_path),
         media_type="application/zip",
-        filename=f"pinhawk_results_{job_id[:8]}.zip",
+        filename=f"leadtrawl_results_{job_id[:8]}.zip",
     )
 
 

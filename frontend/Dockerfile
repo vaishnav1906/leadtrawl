@@ -8,8 +8,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # The backend address the Next server proxies /api to (override at build time).
-ARG PINHAWK_BACKEND_URL=http://backend:8000
-ENV PINHAWK_BACKEND_URL=$PINHAWK_BACKEND_URL
+ARG LEADTRAWL_BACKEND_URL=http://backend:8000
+ENV LEADTRAWL_BACKEND_URL=$LEADTRAWL_BACKEND_URL
 RUN npm run build
 
 FROM node:20-alpine AS runner
